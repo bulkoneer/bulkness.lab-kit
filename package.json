@@ -1,0 +1,31 @@
+{
+  "name": "independent-research-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local standards and repository checks for an independent research laboratory",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "quality": "npm run config:check && npm run structure && npm run standards:check && npm run backlog:doctor",
+    "test": "node --test \".lab-kit/tests/*.test.mjs\"",
+    "config:check": "node .lab-kit/scripts/config-check.mjs",
+    "bootstrap:plan": "node .lab-kit/scripts/bootstrap.mjs",
+    "bootstrap:apply": "node .lab-kit/scripts/bootstrap.mjs --apply",
+    "structure": "node .lab-kit/scripts/structure-check.mjs",
+    "standards:check": "bulkness standards check --target . --format json",
+    "candidate:prepare": "node .lab-kit/scripts/candidate-pack.mjs",
+    "backlog": "backlog",
+    "decisions": "backlog decision",
+    "backlog:doctor": "backlog doctor"
+  },
+  "devDependencies": {
+    "@rikalabs/repo-lint": "2.3.0",
+    "ajv": "8.20.0",
+    "backlog.md": "1.57.4",
+    "bulkness": "0.1.0",
+    "bun": "1.2.15",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "network", "dependencies", "harnesses", "services", "knowledge", "projects", "tools", "publication"],
+  "properties": {
+    "version": { "const": 1 },
+    "network": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "approvedHosts"],
+      "properties": { "mode": { "enum": ["offline", "ask", "allowlist"] }, "approvedHosts": { "type": "array", "items": { "type": "string", "minLength": 1 } } }
+    },
+    "dependencies": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "approvedSources"],
+      "properties": { "mode": { "enum": ["offline", "ask", "allowlist"] }, "approvedSources": { "type": "array", "items": { "type": "string", "minLength": 1 } } }
+    },
+    "harnesses": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "approved"],
+      "properties": { "mode": { "enum": ["deny", "ask", "allowlist"] }, "approved": { "type": "array", "items": { "type": "string", "minLength": 1 } } }
+    },
+    "services": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "approved"],
+      "properties": { "mode": { "enum": ["deny", "ask", "allowlist"] }, "approved": { "type": "array", "items": { "type": "string", "minLength": 1 } } }
+    },
+    "knowledge": { "$ref": "#/definitions/approvalPair" },
+    "projects": { "type": "object", "additionalProperties": false, "required": ["modification"], "properties": { "modification": { "$ref": "#/definitions/approval" } } },
+    "tools": { "type": "object", "additionalProperties": false, "required": ["installation"], "properties": { "installation": { "$ref": "#/definitions/approval" } } },
+    "publication": { "type": "object", "additionalProperties": false, "required": ["action"], "properties": { "action": { "$ref": "#/definitions/approval" } } }
+  },
+  "definitions": {
+    "approval": { "enum": ["human-approval", "allow", "deny"] },
+    "approvalPair": { "type": "object", "additionalProperties": false, "required": ["import", "export"], "properties": { "import": { "$ref": "#/definitions/approval" }, "export": { "$ref": "#/definitions/approval" } } }
+  }
+}

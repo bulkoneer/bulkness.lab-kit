@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "tool": {
+    "name": "@rikalabs/repo-lint",
+    "version": "2.3.0"
+  },
+  "entries": []
+}

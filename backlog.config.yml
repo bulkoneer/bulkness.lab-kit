@@ -1,0 +1,19 @@
+project_name: "Independent Research Lab"
+default_status: "To Do"
+statuses: ["To Do", "In Progress", "Skipped", "Done"]
+labels: []
+projects: ["lab", "experiments", "research"]
+date_format: "yyyy-mm-dd"
+max_column_width: 22
+default_editor: ""
+auto_open_browser: false
+remote_operations: false
+auto_commit: false
+filesystem_only: true
+zero_padded_ids: 3
+bypass_git_hooks: false
+check_active_branches: false
+definition_of_done:
+  - "Run the relevant local quality command and record its result."
+  - "Keep secrets, private paths and internal identifiers out of tracked and temporary files."
+  - "Record remaining blockers and the next step in the task."

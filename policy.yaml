@@ -1,0 +1,22 @@
+version: 1
+network:
+  mode: ask
+  approvedHosts: []
+dependencies:
+  mode: allowlist
+  approvedSources: []
+harnesses:
+  mode: allowlist
+  approved: []
+services:
+  mode: allowlist
+  approved: []
+knowledge:
+  import: human-approval
+  export: human-approval
+projects:
+  modification: human-approval
+tools:
+  installation: human-approval
+publication:
+  action: human-approval

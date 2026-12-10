@@ -1,0 +1,120 @@
+mode: strict
+
+ignore:
+  - .git
+  - .repo-lint-cache
+
+layout:
+  type: dir
+  children:
+    .agents:
+      type: dir
+      children:
+        skills:
+          type: dir
+          children:
+            "$any":
+              type: recursive
+              maxDepth: 6
+              child:
+                type: file
+    .gitignore: {}
+    .lab-kit:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 8
+          child:
+            type: file
+    LICENSE-APACHE-2.0: {}
+    LICENSE-CC-BY-4.0.md: {}
+    LICENSES.md: {}
+    LICENSES:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 2
+          child:
+            type: file
+    THIRD-PARTY-NOTICES.md: {}
+    .scratch:
+      type: dir
+      children:
+        README.md: {}
+    AGENTS.md: {}
+    README.md: {}
+    backlog:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 5
+          child:
+            type: file
+    backlog.config.yml: {}
+    experiments:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 6
+          child:
+            type: file
+    lab.json: {}
+    knowledge:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 8
+          child:
+            type: file
+    package-lock.json: {}
+    package.json: {}
+    policy.yaml: {}
+    projects.yaml: {}
+    repo-lint.config.yaml: {}
+    research:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 6
+          child:
+            type: file
+    reports:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 6
+          child:
+            type: file
+    results:
+      type: dir
+      children:
+        "$any":
+          type: recursive
+          maxDepth: 6
+          child:
+            type: file
+    structure:
+      type: dir
+      children:
+        README.md: {}
+    structure.baseline.json: {}
+
+rules:
+  match:
+    - pattern: "**/*"
+      maxFiles: 80
+      maxDirectories: 30
+    - pattern: ".agents/skills/*"
+      case: kebab
+    - pattern: ".lab-kit/*"
+      case: kebab
+  forbidNames:
+    - tmp
+    - temp
